@@ -35,9 +35,9 @@
 │     query_vec = vectorizer.transform([sanitized_query])                     │
 │     scores = cosine_similarity(query_vec, tfidf_matrix)                     │
 │                                                                              │
-│  4. CONFIDENCE GATE (MIN_CONFIDENCE = 0.18)                                 │
+│  4. CONFIDENCE GATE (MIN_CONFIDENCE = 0.12)                                 │
 │     ┌─────────────────────────────────────────────────────────────────┐     │
-│     │  IF top_score < 0.18:                                           │     │
+│     │  IF top_score < 0.12:                                           │     │
 │     │     RETURN REFUSAL: "⚠️ Low confidence… escalate to #ask-ops"   │     │
 │     │     (ZERO LLM CALLS — zero hallucination, zero tokens wasted)   │     │
 │     │  ELSE:                                                          │     │
@@ -105,7 +105,7 @@ Outputs retrieval precision, hallucination refusal rate, LLM calls avoided, toke
 | Feature | Implementation | Spec |
 |---------|---------------|------|
 | **PII Redaction** | Regex (email, phone ES, DNI/NIE, IBAN) | `src/pii_guard.py:redact_pii()` |
-| **Confidence Gate** | TF-IDF cosine < 0.18 → hard refusal | `MIN_CONFIDENCE = 0.18` in `rag_engine.py` |
+| **Confidence Gate** | TF-IDF cosine < 0.12 → hard refusal | `MIN_CONFIDENCE = 0.12` in `rag_engine.py` |
 | **Citation Enforcement** | System prompt requires `[Source: file \| Section]` | `_build_generation_prompt()` |
 | **Offline Fallback** | Extractive excerpts if Ollama down | `_build_offline_fallback()` |
 | **Eval Benchmark** | 14 Qs (10 answerable, 4 adversarial) | `eval/test_questions.json` + `src/evaluate.py` |
@@ -159,7 +159,7 @@ sop-governance-rag-assistant/
 
 | Variable | Location | Default | Purpose |
 |----------|----------|---------|---------|
-| `MIN_CONFIDENCE` | `src/rag_engine.py:14` | `0.18` | Refusal threshold |
+| `MIN_CONFIDENCE` | `src/rag_engine.py:14` | `0.12` | Refusal threshold |
 | `OLLAMA_URL` | `src/rag_engine.py:15` | `http://localhost:11434/api/generate` | Local LLM endpoint |
 | `OLLAMA_MODEL` | `src/rag_engine.py:16` | `llama3.2` | Model name |
 | `DOCS_DIR` | `src/rag_engine.py:17` | `../docs` | Knowledge base path |
